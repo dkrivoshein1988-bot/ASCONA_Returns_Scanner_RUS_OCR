@@ -147,7 +147,6 @@ class _ReturnsHomePageState extends State<ReturnsHomePage> {
   );
 
   List<ReturnRecord> _records = [];
-  ScanTarget _scanTarget = ScanTarget.returnCode;
   String _marketplace = 'OZON';
   String _shift = 'День';
   String _condition = 'Принят';
@@ -277,10 +276,8 @@ class _ReturnsHomePageState extends State<ReturnsHomePage> {
     setState(() {
       if (target == ScanTarget.returnCode) {
         _returnCodeController.text = clean;
-        _scanTarget = ScanTarget.returnCode;
       } else {
         _itemCodeController.text = clean;
-        _scanTarget = ScanTarget.itemCode;
       }
     });
   }
@@ -418,11 +415,9 @@ class _ReturnsHomePageState extends State<ReturnsHomePage> {
       switch (target) {
         case 'returnCode':
           _returnCodeController.text = text;
-          _scanTarget = ScanTarget.itemCode;
           break;
         case 'itemCode':
           _itemCodeController.text = text;
-          _scanTarget = ScanTarget.returnCode;
           break;
         case 'itemName':
           _itemNameController.text = text;
@@ -483,7 +478,6 @@ class _ReturnsHomePageState extends State<ReturnsHomePage> {
     if (!_compactMode) {
       _condition = 'Принят';
     }
-    _scanTarget = keepReturn ? ScanTarget.itemCode : ScanTarget.returnCode;
   }
 
   void _editRecord(ReturnRecord record) {
@@ -497,7 +491,6 @@ class _ReturnsHomePageState extends State<ReturnsHomePage> {
       _itemCodeController.text = record.itemCode;
       _itemNameController.text = record.itemName;
       _commentController.text = record.comment;
-      _scanTarget = ScanTarget.itemCode;
     });
   }
 
