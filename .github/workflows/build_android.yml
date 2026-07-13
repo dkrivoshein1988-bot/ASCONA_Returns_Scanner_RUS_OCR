@@ -73,6 +73,20 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Patch Tesseract for current Android Gradle
+        shell: bash
+        run: |
+          plugin_gradle=$(find "$HOME/.pub-cache" -path "*/flutter_tesseract_ocr-0.4.31/android/build.gradle" -print -quit)
+          if [ -z "$plugin_gradle" ]; then
+            echo "flutter_tesseract_ocr Android build.gradle was not found"
+            exit 1
+          fi
+          sed -i 's/jcenter()/mavenCentral()/g' "$plugin_gradle"
+          if ! grep -q '^android.newDsl=false$' android/gradle.properties; then
+            echo 'android.newDsl=false' >> android/gradle.properties
+          fi
+          echo "Patched: $plugin_gradle"
+
       - name: Analyze
         run: flutter analyze
 
